@@ -1,0 +1,39 @@
+경로: /breads/bagel/
+상태: 200
+제목: Wagtail demo bakery Bagel
+--- 보이는 글자
+The Wagtail Bakery
+Toggle navigation
+Breads
+Locations
+Blog
+Gallery
+Contact Us
+About
+Home
+Breads
+Bagel
+Bagel
+Though the origins of bagels are somewhat obscure, it is known that they were widely consumed in eastern European Jewish communities from the 17th century.
+Origin
+Polish/Ashkenazi Jewish
+Type
+Yeast bread
+Copyright
+The Wagtail Bakery
+, 2019. All rights reserved.
+"If you read a lot you're well read / If you eat a lot you're well bread."
+--- 링크
+/
+#
+/breads/
+/locations/
+/blog/
+/gallery/
+/contact-us/
+/about/
+/
+/breads/
+https://github.com/wagtail/wagtail
+https://twitter.com/wagtailcms
+https://wagtail.org/

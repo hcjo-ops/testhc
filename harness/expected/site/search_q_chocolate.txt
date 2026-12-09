@@ -1,0 +1,51 @@
+경로: /search/?q=chocolate
+상태: 200
+제목: Wagtail demo bakery
+--- 보이는 글자
+The Wagtail Bakery
+Toggle navigation
+Breads
+Locations
+Blog
+Gallery
+Contact Us
+About
+Search results
+You searched for “chocolate”
+Location:
+Hof
+Location:
+Reykjavik
+Location:
+Vik
+Location:
+Selfoss
+Location:
+Höfn
+Location:
+Akranes
+Blog post:
+Desserts with Benefits
+Copyright
+The Wagtail Bakery
+, 2019. All rights reserved.
+"If you read a lot you're well read / If you eat a lot you're well bread."
+--- 링크
+/
+#
+/breads/
+/locations/
+/blog/
+/gallery/
+/contact-us/
+/about/
+/locations/new-york/
+/locations/reykjavik/
+/locations/london/
+/locations/wellington/
+/locations/hofn/
+/locations/akranes/
+/blog/desserts-benefits/
+https://github.com/wagtail/wagtail
+https://twitter.com/wagtailcms
+https://wagtail.org/
