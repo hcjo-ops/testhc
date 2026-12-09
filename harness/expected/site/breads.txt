@@ -1,0 +1,105 @@
+경로: /breads/
+상태: 200
+제목: Wagtail demo bakery Breads
+--- 보이는 글자
+The Wagtail Bakery
+Toggle navigation
+Breads
+Locations
+Blog
+Gallery
+Contact Us
+About
+Home
+Breads
+Breads
+We feature outlandishly delicious breads sourced from every continent (except Antarctica)
+Bolani
+Origin
+Afghanistan
+Type
+Flatbread
+Black bread
+Origin
+Scandinavia
+Type
+Rye bread
+Bhakri
+Origin
+India
+Pakistan
+Type
+Unleavened Flatbread
+Bazin
+Origin
+Libya
+Type
+Unleavened bread
+Bammy
+Origin
+Jamaica
+Type
+Flatbread
+Baguette
+Origin
+France
+Type
+Yeast bread
+Bagel
+Origin
+Polish/Ashkenazi Jewish
+Type
+Yeast bread
+Arepa
+Origin
+South America (Northern)
+Type
+Cornbread
+Appam
+Origin
+India (Kerala)
+Sri Lanka
+Type
+Varies widely
+Anpan
+Origin
+Japan
+Type
+Sweet bun
+Anadama
+Origin
+United States (New England)
+Type
+Yeast bread
+previous
+1
+(current)
+next
+Copyright
+The Wagtail Bakery
+, 2019. All rights reserved.
+"If you read a lot you're well read / If you eat a lot you're well bread."
+--- 링크
+/
+#
+/breads/
+/locations/
+/blog/
+/gallery/
+/contact-us/
+/about/
+/
+/breads/bolani/
+/breads/black-bread/
+/breads/bhakri/
+/breads/bazin/
+/breads/bammy/
+/breads/baguette-french-stick-french-bread/
+/breads/bagel/
+/breads/arepa/
+/breads/appam-hoppers/
+/breads/anpan/
+/breads/anadama-bread/
+https://github.com/wagtail/wagtail
+https://twitter.com/wagtailcms
+https://wagtail.org/

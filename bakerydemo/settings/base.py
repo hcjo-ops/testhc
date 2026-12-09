@@ -54,15 +54,14 @@ INSTALLED_APPS = [
     'wagtail.admin',
     'wagtail.api.v2',
     'wagtail.locales',
-    'wagtail.contrib.modeladmin',
     'wagtail.contrib.routable_page',
     'wagtail.contrib.simple_translation',
-    'wagtail.core',
+    'wagtail',
 
     'rest_framework',
     'modelcluster',
     'taggit',
-    'wagtailfontawesome',
+    'django_filters',
     'debug_toolbar',
 
     'django.contrib.admin',
@@ -149,7 +148,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
 
 USE_TZ = True
 
@@ -185,6 +183,12 @@ WAGTAILSEARCH_BACKENDS = {
 
 # Wagtail settings
 WAGTAIL_SITE_NAME = "bakerydemo"
+
+# Base URL used in admin notification emails (replaces BASE_URL since Wagtail 3.0)
+WAGTAILADMIN_BASE_URL = os.getenv('WAGTAILADMIN_BASE_URL', 'http://localhost:8000')
+
+# Keep the primary key type of the existing tables
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 
 WAGTAIL_I18N_ENABLED = True
 
