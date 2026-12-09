@@ -45,8 +45,6 @@
       "PowerShell(*venv* .\\.venv)",
       "Bash(git tag*)",
       "PowerShell(git tag*)",
-      "Bash(git push*)",
-      "PowerShell(git push*)",
       "Bash(git reset*--hard*)",
       "PowerShell(git reset*--hard*)",
       "Bash(git clean*)",
