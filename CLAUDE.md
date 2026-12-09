@@ -30,11 +30,12 @@
 |---|---|
 | 앱 Python(목표 판) | `.\.venv_temp\Scripts\python.exe` |
 | 원본 서버(사람이 띄운다, 원본 DB를 쓴다) | `.\.venv\Scripts\python.exe manage.py runserver 8040` |
-| 테스트 | `.\.venv_temp\Scripts\python.exe manage.py test` |
+| 테스트 | `.\.venv_temp\Scripts\python.exe manage.py test tests --settings=tools.test_settings --keepdb` (먼저 `tools\workdb.py reset --name test` → `--name test migrate`) |
 
 - Git Bash에서는 `.venv_temp/Scripts/python.exe`로 바꿔 쓴다.
 - 아래 「검사 명령」은 목표 판(`.venv_temp`) 기준이다. 올리기 전(베이스라인) 확인은 같은 명령을 `.venv`로 돌린다.
 - Claude가 띄우는 서버는 `tools\workdb.py`의 복사본으로 띄운다(원본 서버 8040은 사람이 띄운다).
+- 원본 `bakerydemodb`는 2026-12-09에 목표 판으로 migrate했다(올리기 전 백업: `.work/bakerydemodb.before-upgrade`). 이제 `.venv`(지금 판)로는 열 수 없다.
 - 원본 `bakerydemodb`는 git으로 되돌릴 수 없다. migrate · 검색 · 문의 제출처럼 DB에 쓰는 일은 `tools\workdb.py`의 복사본(`.work/`)에서 한다.
 
 ## 검사 명령
@@ -43,20 +44,20 @@
 
 | 하는 일 | 명령 (Windows PowerShell) |
 |---|---|
-| 테스트 | `.\.venv_temp\Scripts\python.exe manage.py test` |
+| 테스트 | `.\.venv_temp\Scripts\python.exe manage.py test tests --settings=tools.test_settings --keepdb` (먼저 `tools\workdb.py reset --name test` → `--name test migrate`) |
 | Django 점검 | `.\.venv_temp\Scripts\python.exe manage.py check` |
 | 빠진 마이그레이션 | `.\.venv_temp\Scripts\python.exe manage.py makemigrations --check --dry-run` |
 | DB 복사본 만들기(덮어씀) | `.\.venv_temp\Scripts\python.exe tools\workdb.py reset --name new` |
 | 데이터 수(복사본 · 원본) | `.\.venv_temp\Scripts\python.exe tools\workdb.py counts --name new` · `… counts --original` |
 | 복사본에 Django 명령 | `.\.venv_temp\Scripts\python.exe tools\workdb.py --name new migrate` (`showmigrations` · `runserver 8041`도 같다) |
-| 원본 화면 · API와 비교 | `.\.venv_temp\Scripts\python.exe tools\compare.py diff http://127.0.0.1:8041 tests\expected\site` |
-| 기대값 저장(베이스라인 전 한 번, 사람이 승인) | 지금 판(`.venv`)에서 `tools\workdb.py --name old reset` → `tools\workdb.py --name old runserver 8042` → `tools\compare.py snapshot http://127.0.0.1:8042 tests\expected\site` |
+| 원본 화면 · API와 비교 | `.\.venv_temp\Scripts\python.exe tools\compare.py diff http://127.0.0.1:8041 harness\expected\site` |
+| 기대값 저장(베이스라인 전 한 번, 사람이 승인) | 지금 판(`.venv`)에서 `tools\workdb.py --name old reset` → `tools\workdb.py --name old runserver 8042` → `tools\compare.py snapshot http://127.0.0.1:8042 harness\expected\site` |
 
 ## 이름 규칙
 
 - 테스트: `tests/test_<기능>.py`. 기능은 `notes/request.md`의 줄 하나다(메뉴 `menu` · 블로그 `blog` · 빵 `breads` · 매장 `locations` · 검색 `search` · 문의 `contact` · 외부 연동 API `api` · 데이터 `data`).
 - 테스트 바로 위 주석 한 줄에 그 테스트가 지키는 기능을 `notes/request.md`의 말 그대로 적는다.
-- 기대값: `tests/expected/`. 화면 · API 저장본은 `tests/expected/site/`.
+- 기대값: 화면 · API 저장본은 `harness/expected/site/`(올리기 전 사이트의 출력).
 - 베이스라인 태그: `baseline` — 테스트와 기대값을 커밋하고 사람이 단다. 이 뒤로 테스트와 기대값을 고치지 않는다.
 - 리뷰 기록: `notes/review-<문제 번호>.md`
 
